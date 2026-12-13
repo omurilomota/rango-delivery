@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   applicationName: "Clube Rango",
   keywords: ["marmita", "Junqueirópolis", "restaurante", "delivery", "feijoada", "petiscaria"],
   manifest: "/manifest.webmanifest",
+  robots: { index: false, follow: false },
   appleWebApp: { capable: true, title: "Clube Rango", statusBarStyle: "black-translucent" },
   openGraph: {
     title: "Clube Rango — seu almoço de verdade",
