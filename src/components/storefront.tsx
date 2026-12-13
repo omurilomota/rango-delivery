@@ -73,7 +73,17 @@ function calculateStoreStatus() {
   return { open: false, label: "Fechado", detail: "seg–sáb, 10h" };
 }
 
-function ProductCard({ product, onAdd }: { product: Product; onAdd: (product: Product) => void }) {
+function ProductCard({
+  product,
+  onAdd,
+  favorite,
+  onToggleFavorite,
+}: {
+  product: Product;
+  onAdd: (product: Product) => void;
+  favorite: boolean;
+  onToggleFavorite: (product: Product) => void;
+}) {
   return (
     <article className="group overflow-hidden border border-[#e0e1da] bg-white">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#ece9e1]">
@@ -85,10 +95,12 @@ function ProductCard({ product, onAdd }: { product: Product; onAdd: (product: Pr
         )}
         <button
           type="button"
+          onClick={() => onToggleFavorite(product)}
+          aria-pressed={favorite}
           aria-label={`Favoritar ${product.name}`}
-          className="absolute right-2.5 top-2.5 grid size-9 place-items-center rounded-full bg-white/95 text-[#173f32]"
+          className={`absolute right-2.5 top-2.5 grid size-9 place-items-center rounded-full bg-white/95 ${favorite ? "text-[#f45d3d]" : "text-[#173f32]"}`}
         >
-          <Heart size={16} />
+          <Heart size={16} fill={favorite ? "currentColor" : "none"} />
         </button>
       </div>
       <div className="p-3 sm:p-4">
@@ -114,6 +126,8 @@ export function Storefront() {
   const router = useRouter();
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartHydrated, setCartHydrated] = useState(false);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [favoritesHydrated, setFavoritesHydrated] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutStage, setCheckoutStage] = useState<CheckoutStage>("cart");
   const [category, setCategory] = useState("destaques");
@@ -149,14 +163,24 @@ export function Storefront() {
       if (saved) setCart(JSON.parse(saved) as CartLine[]);
       const savedAccount = localStorage.getItem("rango-account");
       if (savedAccount) setAccount(JSON.parse(savedAccount) as Account);
+      const savedFavorites = localStorage.getItem("rango-favorites");
+      if (savedFavorites) {
+        const parsed: unknown = JSON.parse(savedFavorites);
+        if (Array.isArray(parsed)) setFavorites(parsed.filter((id): id is number => typeof id === "number"));
+      }
     } finally {
       setCartHydrated(true);
+      setFavoritesHydrated(true);
     }
   }, []);
 
   useEffect(() => {
     if (cartHydrated) localStorage.setItem("rango-cart", JSON.stringify(cart));
   }, [cart, cartHydrated]);
+
+  useEffect(() => {
+    if (favoritesHydrated) localStorage.setItem("rango-favorites", JSON.stringify(favorites));
+  }, [favorites, favoritesHydrated]);
 
   useEffect(() => {
     const update = () => setStoreStatus(calculateStoreStatus());
@@ -212,6 +236,14 @@ export function Storefront() {
       return [...current, { product, quantity: 1 }];
     });
     setToast(`${product.name} na sacola`);
+  }
+
+  function toggleFavorite(product: Product) {
+    const isFavorite = favorites.includes(product.id);
+    setFavorites((current) =>
+      isFavorite ? current.filter((id) => id !== product.id) : [...current, product.id],
+    );
+    setToast(isFavorite ? `${product.name} saiu dos favoritos` : `${product.name} nos favoritos`);
   }
 
   function updateQuantity(productId: number, delta: number) {
@@ -451,7 +483,15 @@ export function Storefront() {
 
             {visibleProducts.length ? (
               <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-                {visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addProduct} />)}
+                {visibleProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAdd={addProduct}
+                    favorite={favorites.includes(product.id)}
+                    onToggleFavorite={toggleFavorite}
+                  />
+                ))}
               </div>
             ) : (
               <div className="mt-8 border border-dashed border-[#c6cec8] py-12 text-center">
