@@ -100,8 +100,8 @@ export function OrderTracking({ orderId }: { orderId: string }) {
       <main className="shell py-10 md:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div><p className="text-xs font-black uppercase tracking-[.15em] text-[#f45d3d]">Pedido #{order.shortId}</p><h1 className="display-font mt-2 text-5xl font-bold leading-none">Oi, {firstName}.<br />A gente cuida daqui.</h1></div>
-            <button onClick={load} className="flex w-fit items-center gap-2 text-xs font-bold text-[#687970]"><RefreshCw size={15} /> Atualizado {updatedAt ? updatedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "agora"}</button>
+            <div><p className="text-[13px] font-black uppercase tracking-[.15em] text-[#f45d3d]">Pedido #{order.shortId}</p><h1 className="display-font mt-2 text-5xl font-bold leading-none">Oi, {firstName}.<br />A gente cuida daqui.</h1></div>
+            <button onClick={load} className="flex w-fit items-center gap-2 text-sm font-bold text-[#687970]"><RefreshCw size={15} /> Atualizado {updatedAt ? updatedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "agora"}</button>
           </div>
 
           {order.status === "cancelled" ? (
@@ -109,8 +109,8 @@ export function OrderTracking({ orderId }: { orderId: string }) {
           ) : (
             <section className="mt-10 border border-[#dedfd7] bg-white p-6 soft-shadow md:p-9">
               <div className="flex items-center justify-between border-b border-[#e2e3dc] pb-6">
-                <div className="flex items-center gap-3"><div className="grid size-12 place-items-center rounded-full bg-[#f1c85b]"><Clock3 size={22} /></div><div><p className="text-xs font-bold uppercase tracking-[.1em] text-[#687970]">Previsão</p><p className="mt-1 text-xl font-black">até {eta}</p></div></div>
-                <span className="hidden rounded-full bg-[#eef5f0] px-4 py-2 text-xs font-bold text-[#287154] sm:block">Acompanhamento ao vivo</span>
+                <div className="flex items-center gap-3"><div className="grid size-12 place-items-center rounded-full bg-[#f1c85b]"><Clock3 size={22} /></div><div><p className="text-[13px] font-bold uppercase tracking-[.1em] text-[#687970]">Previsão</p><p className="mt-1 text-xl font-black">até {eta}</p></div></div>
+                <span className="hidden rounded-full bg-[#eef5f0] px-4 py-2 text-sm font-bold text-[#287154] sm:block">Acompanhamento ao vivo</span>
               </div>
               <div className="mt-9 grid gap-0 md:grid-cols-4">
                 {steps.map((step, index) => {
@@ -120,7 +120,7 @@ export function OrderTracking({ orderId }: { orderId: string }) {
                     <div key={step.status} className="relative flex gap-4 pb-7 md:block md:pb-0 md:text-center">
                       {index < steps.length - 1 && <span className={`absolute left-6 top-12 h-[calc(100%-32px)] w-0.5 md:left-[50%] md:top-6 md:h-0.5 md:w-full ${index < currentIndex ? "bg-[#287154]" : "bg-[#dfe2dc]"}`} />}
                       <div className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-2 md:mx-auto ${complete ? "border-[#287154] bg-[#287154] text-white" : "border-[#dfe2dc] bg-white text-[#9aa69f]"} ${active ? "shadow-[0_0_0_7px_#e6f0e9]" : ""}`}><step.icon size={20} /></div>
-                      <div className="md:mt-4"><p className={`text-sm font-black ${complete ? "text-[#17352b]" : "text-[#9aa69f]"}`}>{step.title}</p><p className="mt-1 text-xs text-[#87978f]">{step.description}</p></div>
+                      <div className="md:mt-4"><p className={`text-sm font-black ${complete ? "text-[#17352b]" : "text-[#9aa69f]"}`}>{step.title}</p><p className="mt-1 text-sm text-[#87978f]">{step.description}</p></div>
                     </div>
                   );
                 })}
@@ -132,7 +132,7 @@ export function OrderTracking({ orderId }: { orderId: string }) {
             <section className="border border-[#dedfd7] bg-white p-6 md:p-8">
               <h2 className="display-font text-2xl font-bold">Resumo do pedido</h2>
               <div className="mt-6 space-y-5">
-                {order.items.map((item) => <div key={item.id} className="flex justify-between gap-4 border-b border-[#e6e7e1] pb-4"><div className="flex gap-3"><span className="grid size-7 place-items-center bg-[#eef5f0] text-xs font-black text-[#287154]">{item.quantity}×</span><span className="text-sm font-bold">{item.productName}</span></div><strong className="text-sm">{formatCurrency(item.quantity * item.unitPriceInCents)}</strong></div>)}
+                {order.items.map((item) => <div key={item.id} className="flex justify-between gap-4 border-b border-[#e6e7e1] pb-4"><div className="flex gap-3"><span className="grid size-7 place-items-center bg-[#eef5f0] text-sm font-black text-[#287154]">{item.quantity}×</span><span className="text-sm font-bold">{item.productName}</span></div><strong className="text-sm">{formatCurrency(item.quantity * item.unitPriceInCents)}</strong></div>)}
               </div>
               <div className="mt-5 space-y-2 text-sm"><div className="flex justify-between text-[#687970]"><span>Subtotal</span><span>{formatCurrency(order.subtotalInCents)}</span></div><div className="flex justify-between text-[#687970]"><span>Entrega</span><span>{order.deliveryFeeInCents ? formatCurrency(order.deliveryFeeInCents) : "Grátis"}</span></div>{order.discountInCents > 0 && <div className="flex justify-between font-bold text-[#287154]"><span>Desconto</span><span>-{formatCurrency(order.discountInCents)}</span></div>}<div className="flex justify-between border-t border-[#dedfd7] pt-4 text-lg font-black"><span>Total</span><span>{formatCurrency(order.totalInCents)}</span></div></div>
             </section>
@@ -145,7 +145,7 @@ export function OrderTracking({ orderId }: { orderId: string }) {
                   <div className="flex gap-3"><ReceiptText className="shrink-0 text-[#287154]" size={19} /><div><p className="font-bold">Pagamento</p><p className="mt-1 text-[#687970]">{paymentLabels[order.paymentMethod]}</p></div></div>
                 </div>
               </section>
-              {order.customer && <section className="bg-[#173f32] p-6 text-white"><div className="flex items-center gap-3"><Gift className="text-[#f1c85b]" /><div><p className="text-xs font-bold uppercase tracking-[.1em] text-[#f1c85b]">Clube Rango · {order.customer.tier}</p><p className="display-font mt-1 text-3xl font-bold">{order.customer.points} pontos</p></div></div><p className="mt-4 text-xs leading-5 text-white/60">Continue pedindo por aqui. Com 10 pontos, sua próxima marmita é grátis.</p></section>}
+              {order.customer && <section className="bg-[#173f32] p-6 text-white"><div className="flex items-center gap-3"><Gift className="text-[#f1c85b]" /><div><p className="text-[13px] font-bold uppercase tracking-[.1em] text-[#f1c85b]">Clube Rango · {order.customer.tier}</p><p className="display-font mt-1 text-3xl font-bold">{order.customer.points} pontos</p></div></div><p className="mt-4 text-[13px] leading-5 text-white/60">Continue pedindo por aqui. Com 10 pontos, sua próxima marmita é grátis.</p></section>}
             </div>
           </div>
 
