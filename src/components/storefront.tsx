@@ -89,7 +89,7 @@ function ProductCard({
       <div className="relative aspect-[4/3] overflow-hidden bg-[#ece9e1]">
         <img className="food-image h-full w-full object-cover" src={product.imageUrl} alt={product.name} loading="lazy" />
         {product.badge && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-[#fffdf8] px-2.5 py-1 text-[10px] font-black uppercase tracking-[.06em] text-[#173f32]">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-[#fffdf8] px-2.5 py-1 text-[13px] font-black uppercase tracking-[.06em] text-[#173f32]">
             {product.badge}
           </span>
         )}
@@ -105,7 +105,7 @@ function ProductCard({
       </div>
       <div className="p-3 sm:p-4">
         <h3 className="text-[15px] font-black leading-tight sm:text-[16px]">{product.name}</h3>
-        <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-[#7b8a83]">{product.description}</p>
+        <p className="mt-1 line-clamp-2 text-sm leading-5 text-[#7b8a83]">{product.description}</p>
         <div className="mt-3 flex flex-col gap-2.5">
           <span className="text-[17px] font-black leading-none text-[#173f32]">{formatCurrency(product.priceInCents)}</span>
           <button
@@ -380,7 +380,7 @@ export function Storefront() {
               aria-label="Abrir sacola"
             >
               <ShoppingBag size={18} /> <span className="hidden min-[400px]:inline">Sacola</span>
-              {cartCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-white text-[11px] font-black text-[#f45d3d]">{cartCount}</span>}
+              {cartCount > 0 && <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[13px] font-black text-[#f45d3d]">{cartCount}</span>}
             </button>
             <button onClick={() => setMenuOpen((value) => !value)} className="grid size-11 place-items-center lg:hidden" aria-label="Abrir menu">
               {menuOpen ? <X /> : <Menu />}
@@ -403,7 +403,7 @@ export function Storefront() {
         <section id="inicio" className="bg-[#f7f1e7] pt-[64px]">
           <div className="shell py-8 md:grid md:min-h-[620px] md:grid-cols-[.92fr_1.08fr] md:items-center md:gap-12 md:py-16">
             <div className="animate-rise">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#d8d8c9] bg-[#fffdf8] px-3 py-1.5 text-[11px] font-black uppercase tracking-[.06em]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#d8d8c9] bg-[#fffdf8] px-3 py-1.5 text-[13px] font-black uppercase tracking-[.06em]">
                 <span className={`size-2 rounded-full ${storeStatus.open ? "status-pulse bg-[#287154]" : "bg-[#b36a58]"}`} />
                 {storeStatus.label} · {storeStatus.detail}
               </div>
@@ -432,11 +432,11 @@ export function Storefront() {
                 <div className="grid size-9 place-items-center rounded-full bg-[#f1c85b]"><Star size={17} fill="currentColor" /></div>
                 <div>
                   <strong className="block text-sm leading-none">4,8 no Google</strong>
-                  <span className="text-[10px] text-[#687970]">47 avaliações</span>
+                  <span className="text-[13px] text-[#687970]">47 avaliações</span>
                 </div>
               </div>
               <div className="absolute -right-1 top-5 bg-[#173f32] px-4 py-3 text-white shadow-xl">
-                <p className="text-[9px] font-bold uppercase tracking-[.12em] text-[#f1c85b]">Hoje</p>
+                <p className="text-[13px] font-bold uppercase tracking-[.12em] text-[#f1c85b]">Hoje</p>
                 <p className="display-font text-xl font-bold leading-tight">Feijoada!</p>
               </div>
             </div>
@@ -451,8 +451,8 @@ export function Storefront() {
               ["Entrega", "Centro grátis"],
             ].map(([title, text]) => (
               <div key={title} className="px-2 text-center first:pl-0 last:pr-0">
-                <p className="text-[11px] font-black uppercase tracking-[.06em] text-[#f1c85b]">{title}</p>
-                <p className="mt-0.5 text-[10px] text-white/60">{text}</p>
+                <p className="text-[13px] font-black uppercase tracking-[.06em] text-[#f1c85b]">{title}</p>
+                <p className="mt-0.5 text-[13px] text-white/60">{text}</p>
               </div>
             ))}
           </div>
@@ -462,10 +462,10 @@ export function Storefront() {
           <div className="shell">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] font-black uppercase tracking-[.14em] text-[#f45d3d]">Hoje</p>
+                <p className="text-[13px] font-black uppercase tracking-[.14em] text-[#f45d3d]">Hoje</p>
                 <h2 className="display-font mt-1.5 text-[2.4rem] font-bold leading-none md:text-[3.6rem]">Cardápio</h2>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#287154]"><Clock3 size={15} /> atualizado 9h42</div>
+              <div className="flex items-center gap-1.5 text-sm font-bold text-[#287154]"><Clock3 size={15} /> atualizado 9h42</div>
             </div>
 
             <div className="mt-5 flex flex-col gap-3">
@@ -505,7 +505,7 @@ export function Storefront() {
 
         <section id="promocoes" className="scroll-mt-20 bg-[#f1c85b] py-12 md:py-16">
           <div className="shell">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#173f32] px-3 py-1.5 text-[10px] font-black uppercase tracking-[.08em] text-white">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#173f32] px-3 py-1.5 text-[13px] font-black uppercase tracking-[.08em] text-white">
               <Sparkles size={13} className="text-[#f1c85b]" /> Hoje só
             </div>
             <h2 className="display-font mt-4 text-[2.9rem] font-bold leading-[.92] md:text-[5rem]">
@@ -523,7 +523,7 @@ export function Storefront() {
             <div className="mt-7 border-2 border-[#173f32] bg-[#fffdf8] p-5 shadow-[8px_8px_0_#173f32]">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-[.12em] text-[#687970]">Termina em</p>
+                  <p className="text-[13px] font-black uppercase tracking-[.12em] text-[#687970]">Termina em</p>
                   <p className="mt-1 font-mono text-[1.7rem] sm:text-[2.2rem] font-black leading-none tracking-tight whitespace-nowrap">{countdown}</p>
                 </div>
                 <div className="text-right min-w-[110px]">
@@ -532,14 +532,14 @@ export function Storefront() {
                 </div>
               </div>
               <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#e4e0d3]"><div className="h-full w-[65%] bg-[#f45d3d]" /></div>
-              <p className="mt-2 text-xs font-bold text-[#687970]">13 de 20 cupons restantes</p>
+              <p className="mt-2 text-sm font-bold text-[#687970]">13 de 20 cupons restantes</p>
             </div>
           </div>
         </section>
 
         <section id="clube" className="scroll-mt-20 bg-[#173f32] py-12 text-white md:py-20">
           <div className="shell">
-            <p className="text-[11px] font-black uppercase tracking-[.14em] text-[#f1c85b]">Clube Rango</p>
+            <p className="text-[13px] font-black uppercase tracking-[.14em] text-[#f1c85b]">Clube Rango</p>
             <h2 className="display-font mt-3 text-[2.6rem] font-bold leading-[.95] md:text-[4.4rem]">
               10 pedidos.<br />A 11ª é por nossa conta.
             </h2>
@@ -548,19 +548,19 @@ export function Storefront() {
               <div className="flex items-center gap-3">
                 <div className="grid size-12 place-items-center rounded-full bg-[#f1c85b] text-[#17352b]"><Trophy size={22} /></div>
                 <div className="flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[.12em] text-[#f1c85b]">Seu progresso</p>
+                  <p className="text-[13px] font-bold uppercase tracking-[.12em] text-[#f1c85b]">Seu progresso</p>
                   <p className="display-font text-2xl font-bold leading-tight">8 de 10 pontos</p>
                 </div>
-                <span className="rounded-full border border-[#f1c85b]/50 px-3 py-1.5 text-[10px] font-bold text-[#f1c85b]">Ouro</span>
+                <span className="rounded-full border border-[#f1c85b]/50 px-3 py-1.5 text-[13px] font-bold text-[#f1c85b]">Ouro</span>
               </div>
               <div className="mt-4 grid grid-cols-10 gap-1.5">
                 {Array.from({ length: 10 }).map((_, index) => (
-                  <div key={index} className={`grid aspect-square place-items-center text-xs font-black ${index < 8 ? "bg-[#f1c85b] text-[#17352b]" : "border border-white/25 text-white/40"}`}>
+                  <div key={index} className={`grid aspect-square place-items-center text-sm font-black ${index < 8 ? "bg-[#f1c85b] text-[#17352b]" : "border border-white/25 text-white/40"}`}>
                     {index < 8 ? <Check size={13} /> : index + 1}
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-center text-xs font-bold text-white/70">Faltam <span className="text-[#f1c85b]">2 pedidos</span></p>
+              <p className="mt-3 text-center text-sm font-bold text-white/70">Faltam <span className="text-[#f1c85b]">2 pedidos</span></p>
             </div>
 
             <div className="mt-5 grid grid-cols-3 gap-2.5">
@@ -571,7 +571,7 @@ export function Storefront() {
               ]).map((benefit) => (
                 <div key={benefit.label} className="border border-white/10 p-3 text-center">
                   <benefit.icon className="mx-auto text-[#f1c85b]" size={19} />
-                  <p className="mt-2 text-[11px] font-bold">{benefit.label}</p>
+                  <p className="mt-2 text-[13px] font-bold">{benefit.label}</p>
                 </div>
               ))}
             </div>
@@ -637,8 +637,8 @@ export function Storefront() {
             <a href="https://www.instagram.com/" className="flex items-center gap-1.5"><Camera size={15} /> @demonstracao</a>
             <a href="/admin">Painel</a>
           </div>
-          <p className="mt-7 text-[11px] text-white/35">© 2026 Rango Restaurante e Petiscaria · Junqueirópolis/SP</p>
-          <p className="mt-1 text-[10px] text-white/20">
+          <p className="mt-7 text-[13px] text-white/35">© 2026 Rango Restaurante e Petiscaria · Junqueirópolis/SP</p>
+          <p className="mt-1 text-[13px] text-white/20">
             <a
               href="https://wa.me/5518998133524"
               target="_blank"
@@ -659,7 +659,7 @@ export function Storefront() {
           { label: "Clube", href: "#clube", icon: Trophy },
           { label: "Local", href: "#local", icon: MapPin },
         ]).map((item, index) => (
-          <a key={item.label} href={item.href} className={`flex flex-col items-center justify-center gap-1 text-[10px] font-bold ${index === 0 ? "text-[#287154]" : "text-[#7b8a83]"}`}>
+          <a key={item.label} href={item.href} className={`flex flex-col items-center justify-center gap-1 text-[13px] font-bold ${index === 0 ? "text-[#287154]" : "text-[#7b8a83]"}`}>
             <item.icon size={20} /> {item.label}
           </a>
         ))}
@@ -670,7 +670,7 @@ export function Storefront() {
           <aside className="ml-auto flex h-full w-full max-w-[520px] flex-col bg-[#fffdf8] shadow-2xl animate-slide-in">
             <div className="flex h-[64px] items-center justify-between border-b border-[#e0e1da] px-5">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[.12em] text-[#f45d3d]">{checkoutStage === "success" ? "Confirmado" : "Seu pedido"}</p>
+                <p className="text-[13px] font-black uppercase tracking-[.12em] text-[#f45d3d]">{checkoutStage === "success" ? "Confirmado" : "Seu pedido"}</p>
                 <h2 className="display-font text-xl font-bold">{checkoutStage === "cart" ? "Sacola" : checkoutStage === "details" ? "Entrega" : checkoutStage === "payment" ? "Pagamento" : "Tudo certo!"}</h2>
               </div>
               <button onClick={() => setCartOpen(false)} className="grid size-10 place-items-center rounded-full border border-[#e0e1da]" aria-label="Fechar"><X size={19} /></button>
@@ -681,8 +681,8 @@ export function Storefront() {
                 {["Sacola", "Entrega", "Pagamento"].map((label, index) => {
                   const activeIndex = checkoutStage === "cart" ? 0 : checkoutStage === "details" ? 1 : 2;
                   return (
-                    <div key={label} className={`flex items-center gap-1.5 text-[11px] font-bold ${index <= activeIndex ? "text-[#287154]" : "text-[#a5ada8]"}`}>
-                      <span className={`grid size-5 place-items-center rounded-full text-[10px] ${index <= activeIndex ? "bg-[#287154] text-white" : "bg-[#e5e7e2]"}`}>{index + 1}</span>
+                    <div key={label} className={`flex items-center gap-1.5 text-[13px] font-bold ${index <= activeIndex ? "text-[#287154]" : "text-[#a5ada8]"}`}>
+                      <span className={`grid size-5 place-items-center rounded-full text-[13px] ${index <= activeIndex ? "bg-[#287154] text-white" : "bg-[#e5e7e2]"}`}>{index + 1}</span>
                       {label}
                     </div>
                   );
@@ -721,7 +721,7 @@ export function Storefront() {
                         <input value={couponCode} onChange={(event) => setCouponCode(event.target.value)} placeholder="Cupom" className="h-12 flex-1 border border-[#e0e1da] bg-white px-3 text-base uppercase outline-none" />
                         <button onClick={applyCoupon} className="h-12 border border-[#173f32] px-4 text-sm font-bold">Aplicar</button>
                       </div>
-                      {couponApplied && <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-[#287154]"><Check size={14} /> FEIJOADA20 aplicado</p>}
+                      {couponApplied && <p className="mt-2 flex items-center gap-1.5 text-sm font-bold text-[#287154]"><Check size={14} /> FEIJOADA20 aplicado</p>}
                     </>
                   )}
                 </div>
@@ -738,18 +738,18 @@ export function Storefront() {
                     </button>
                   </div>
                   <div className="mt-5 grid gap-3.5">
-                    <label className="grid gap-1.5 text-xs font-bold">Nome<input required value={customerName} onChange={(event) => setCustomerName(event.target.value)} className={inputClass} placeholder="Seu nome" /></label>
-                    <label className="grid gap-1.5 text-xs font-bold">WhatsApp<input required value={customerPhone} onChange={(event) => setCustomerPhone(event.target.value)} className={inputClass} placeholder="(18) 99999-9999" inputMode="tel" /></label>
+                    <label className="grid gap-1.5 text-sm font-bold">Nome<input required value={customerName} onChange={(event) => setCustomerName(event.target.value)} className={inputClass} placeholder="Seu nome" /></label>
+                    <label className="grid gap-1.5 text-sm font-bold">WhatsApp<input required value={customerPhone} onChange={(event) => setCustomerPhone(event.target.value)} className={inputClass} placeholder="(18) 99999-9999" inputMode="tel" /></label>
                     {fulfillment === "delivery" && (
                       <>
-                        <label className="grid gap-1.5 text-xs font-bold">Bairro<select value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)} className={inputClass}>{neighborhoods.map((item) => <option key={item.name}>{item.name}</option>)}</select><span className="text-[11px] font-normal text-[#7b8a83]">{selectedNeighborhood.eta} · {selectedNeighborhood.feeInCents ? formatCurrency(selectedNeighborhood.feeInCents) : "grátis"}</span></label>
+                        <label className="grid gap-1.5 text-sm font-bold">Bairro<select value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)} className={inputClass}>{neighborhoods.map((item) => <option key={item.name}>{item.name}</option>)}</select><span className="text-[13px] font-normal text-[#7b8a83]">{selectedNeighborhood.eta} · {selectedNeighborhood.feeInCents ? formatCurrency(selectedNeighborhood.feeInCents) : "grátis"}</span></label>
                         <div className="grid grid-cols-[1fr_96px] gap-2.5">
-                          <label className="grid gap-1.5 text-xs font-bold">Rua<input required value={street} onChange={(event) => setStreet(event.target.value)} className={inputClass} placeholder="Rua" /></label>
-                          <label className="grid gap-1.5 text-xs font-bold">Nº<input required value={number} onChange={(event) => setNumber(event.target.value)} className={inputClass} placeholder="123" /></label>
+                          <label className="grid gap-1.5 text-sm font-bold">Rua<input required value={street} onChange={(event) => setStreet(event.target.value)} className={inputClass} placeholder="Rua" /></label>
+                          <label className="grid gap-1.5 text-sm font-bold">Nº<input required value={number} onChange={(event) => setNumber(event.target.value)} className={inputClass} placeholder="123" /></label>
                         </div>
                       </>
                     )}
-                    <label className="grid gap-1.5 text-xs font-bold">Observação<textarea value={notes} onChange={(event) => setNotes(event.target.value)} className="min-h-16 w-full border border-[#e0e1da] bg-white p-3 text-base outline-none" placeholder="Sem cebola, troco..." /></label>
+                    <label className="grid gap-1.5 text-sm font-bold">Observação<textarea value={notes} onChange={(event) => setNotes(event.target.value)} className="min-h-16 w-full border border-[#e0e1da] bg-white p-3 text-base outline-none" placeholder="Sem cebola, troco..." /></label>
                   </div>
                 </div>
               )}
@@ -769,7 +769,7 @@ export function Storefront() {
                       </button>
                     ))}
                   </div>
-                  <label className="mt-5 flex gap-2.5 text-xs leading-5 text-[#7b8a83]">
+                  <label className="mt-5 flex gap-2.5 text-sm leading-5 text-[#7b8a83]">
                     <input type="checkbox" checked={marketingConsent} onChange={(event) => setMarketingConsent(event.target.checked)} className="mt-1 accent-[#287154]" />
                     Quero receber o cardápio e ofertas no WhatsApp.
                   </label>
@@ -779,7 +779,7 @@ export function Storefront() {
               {checkoutStage === "success" && orderResult && (
                 <div className="py-6 text-center animate-rise">
                   <div className="mx-auto grid size-20 place-items-center rounded-full bg-[#287154] text-white shadow-[0_0_0_10px_#e6f0e9]"><Check size={38} strokeWidth={2.5} /></div>
-                  <p className="mt-6 text-[11px] font-black uppercase tracking-[.14em] text-[#f45d3d]">Pedido #{orderResult.shortId}</p>
+                  <p className="mt-6 text-[13px] font-black uppercase tracking-[.14em] text-[#f45d3d]">Pedido #{orderResult.shortId}</p>
                   <h3 className="display-font mt-2 text-3xl font-bold">Na fila da cozinha!</h3>
                   <div className="mx-auto mt-5 max-w-sm border border-[#e0e1da] bg-white p-4 text-left text-sm">
                     <div className="flex justify-between border-b border-[#e6e6df] pb-3"><span className="text-[#7b8a83]">Previsão</span><strong>{new Date(orderResult.estimatedAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</strong></div>
@@ -787,7 +787,7 @@ export function Storefront() {
                   </div>
                   <div className="mx-auto mt-3 flex max-w-sm items-center gap-2.5 bg-[#f1c85b] p-3.5 text-left">
                     <Gift size={21} />
-                    <p className="text-xs"><strong className="block">+{orderResult.earnedPoints} pontos</strong>Agora você tem {orderResult.customerPoints}.</p>
+                    <p className="text-sm"><strong className="block">+{orderResult.earnedPoints} pontos</strong>Agora você tem {orderResult.customerPoints}.</p>
                   </div>
                   <button onClick={() => router.push(`/pedidos/${orderResult.id}`)} className="mt-6 h-13 w-full max-w-sm rounded-full bg-[#173f32] font-bold text-white">Acompanhar pedido</button>
                 </div>
@@ -838,17 +838,17 @@ export function Storefront() {
             <form onSubmit={handleLogin} className="mt-5 grid gap-3.5">
               {loginStep === "phone" ? (
                 <>
-                  <label className="grid gap-1.5 text-xs font-bold">Nome<input value={loginName} onChange={(event) => setLoginName(event.target.value)} className={inputClass} placeholder="Seu nome" /></label>
-                  <label className="grid gap-1.5 text-xs font-bold">WhatsApp<input required value={loginPhone} onChange={(event) => setLoginPhone(event.target.value)} className={inputClass} placeholder="(18) 99999-9999" inputMode="tel" /></label>
+                  <label className="grid gap-1.5 text-sm font-bold">Nome<input value={loginName} onChange={(event) => setLoginName(event.target.value)} className={inputClass} placeholder="Seu nome" /></label>
+                  <label className="grid gap-1.5 text-sm font-bold">WhatsApp<input required value={loginPhone} onChange={(event) => setLoginPhone(event.target.value)} className={inputClass} placeholder="(18) 99999-9999" inputMode="tel" /></label>
                 </>
               ) : (
-                <label className="grid gap-1.5 text-xs font-bold">Código<input required autoFocus value={loginCode} onChange={(event) => setLoginCode(event.target.value.replace(/\D/g, "").slice(0, 4))} className={`${inputClass} text-center text-2xl font-black tracking-[.5em]`} placeholder="••••" inputMode="numeric" /></label>
+                <label className="grid gap-1.5 text-sm font-bold">Código<input required autoFocus value={loginCode} onChange={(event) => setLoginCode(event.target.value.replace(/\D/g, "").slice(0, 4))} className={`${inputClass} text-center text-2xl font-black tracking-[.5em]`} placeholder="••••" inputMode="numeric" /></label>
               )}
               <button disabled={loginLoading} className="mt-1 h-13 rounded-full bg-[#173f32] font-bold text-white disabled:opacity-60">
                 {loginLoading ? "Só um instante..." : loginStep === "phone" ? "Receber código" : "Entrar"}
               </button>
             </form>
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-[#87978f]"><ShieldCheck size={14} /> Protegido pela LGPD</p>
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-[13px] text-[#87978f]"><ShieldCheck size={14} /> Protegido pela LGPD</p>
           </div>
         </div>
       )}

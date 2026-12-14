@@ -111,13 +111,13 @@ export function PlansCarousel() {
   return (
     <section id="assinaturas" aria-labelledby="plans-title" className="scroll-mt-20 bg-[#f7f1e7] py-12 md:py-20">
       <div className="shell min-w-0">
-        <p className="text-[11px] font-black uppercase tracking-[.14em] text-[#f45d3d]">Assinatura</p>
+        <p className="text-[13px] font-black uppercase tracking-[.14em] text-[#f45d3d]">Assinatura</p>
         <h2 id="plans-title" className="display-font mt-2 text-[2.4rem] font-bold leading-none md:text-[3.6rem]">
           Almoço resolvido.
         </h2>
 
         <div className="mt-5 flex items-center justify-between gap-3">
-          <p id="plans-scroll-hint" className="text-xs font-semibold text-[#687970]">Deslize para ver os planos</p>
+          <p id="plans-scroll-hint" className="text-sm font-semibold text-[#687970]">Deslize para ver os planos</p>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
@@ -161,11 +161,11 @@ export function PlansCarousel() {
             >
               <div className="flex items-baseline gap-1.5">
                 <span className="display-font text-[2.6rem] font-bold leading-none">{plan.meals}</span>
-                <span className="text-xs font-bold text-[#687970]">refeições/mês</span>
+                <span className="text-sm font-bold text-[#687970]">refeições/mês</span>
               </div>
               <p className="mt-2 text-sm font-black text-[#287154]">{plan.name} · economize {plan.discount}%</p>
               <p className="mt-3 text-xl font-black">
-                {formatCurrency(plan.priceInCents)}<span className="text-xs font-semibold text-[#87978f]">/mês</span>
+                {formatCurrency(plan.priceInCents)}<span className="text-sm font-semibold text-[#87978f]">/mês</span>
               </p>
               <a
                 href={`https://wa.me/5518999990109?text=${encodeURIComponent(`Olá! Quero o plano ${plan.name} (${plan.meals} refeições).`)}`}
@@ -178,7 +178,7 @@ export function PlansCarousel() {
             </article>
           ))}
         </div>
-        <p className="mt-2 text-right text-xs font-semibold tabular-nums text-[#687970]" aria-live="polite" aria-atomic="true">
+        <p className="mt-2 text-right text-sm font-semibold tabular-nums text-[#687970]" aria-live="polite" aria-atomic="true">
           {scrollState.activeIndex + 1} de {plans.length}
         </p>
       </div>
